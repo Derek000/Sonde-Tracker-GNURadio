@@ -1,0 +1,3 @@
+
+# RTL-SDR (Realtek 2838) - adjust if your VID/PID differs
+SUBSYSTEMS=="usb", ATTRS{idVendor}=="0bda", ATTRS{idProduct}=="2838", MODE:="0666", GROUP="plugdev"

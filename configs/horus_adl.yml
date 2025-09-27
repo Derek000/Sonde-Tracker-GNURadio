@@ -1,0 +1,29 @@
+
+# Adelaide-focused Horus Binary v2 chase profile
+radio:
+  driver: osmosdr
+  device_args: "rtl=0"          # swap to airspy=0, soapy=driver=lime, etc.
+  sample_rate: 2400000
+
+scan:
+  enabled: true
+  channels:
+    - { freq: 434200000, label: "Horus_Primary" }
+    - { freq: 434210000, label: "Horus_Secondary" }
+
+horus:
+  base_udp_port: 7355           # UDP audio per channel: 7355, 7356, ...
+
+uploader:
+  enabled: true
+  callsign: "VK5XXX"
+  endpoint: "https://api.v2.sondehub.org/amateur/telemetry"
+  upload_rate: 1.0
+
+webui:
+  enabled: true
+  bind_host: "127.0.0.1"
+  bind_port: 8080
+
+wenet:
+  images_dir: "wenet_images"    # local images served at http://127.0.0.1:8080/images/

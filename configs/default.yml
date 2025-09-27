@@ -1,0 +1,54 @@
+
+radio:
+  driver: osmosdr
+  device_args: "rtl=0"
+  sample_rate: 2_400_000
+  center_freq: 402_700_000
+  gain: 35
+  ppm: 0
+  agc: true
+
+scan:
+  enabled: true
+  channels:
+    - freq: 402_700_000
+      label: "RS41 Primary"
+    - freq: 403_000_000
+      label: "DFM09"
+  channelizer:
+    type: "pfb"
+    width_hz: 400000
+    taps_per_channel: 16
+
+demod:
+  type: "fsk_gfsk"
+  fsk_deviation: 4800
+  baud: 4800
+  afc: true
+  soft_bits: false
+
+decoders:
+  enabled: ["rs41", "m10", "dfm09"]
+
+output:
+  jsonl_path: "telemetry.jsonl"
+  nmea_udp:
+    enabled: false
+    host: "127.0.0.1"
+    port: 10110
+
+api:
+  enable_api: false
+  bind_host: "127.0.0.1"
+  bind_port: 8080
+
+uploader:
+  enabled: false
+  callsign: "VK5XXX"
+  endpoint: "https://api.v2.sondehub.org/sondes/telemetry"
+  upload_rate: 2.0
+
+webui:
+  enabled: false
+  bind_host: "127.0.0.1"
+  bind_port: 8080

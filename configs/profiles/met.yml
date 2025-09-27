@@ -1,0 +1,38 @@
+
+# Profile: met (radiosondes, e.g., RS41) with RTL-first and gain presets
+radio:
+  driver: osmosdr
+  device_args: "rtl=0,buflen=262144,agc=0"
+  sample_rate: 2400000
+  center_freq: 402700000
+
+scan:
+  enabled: true
+  channels:
+    - { freq: 402700000, label: "RS41_ADL_1" }
+    - { freq: 403000000, label: "RS41_ADL_2" }
+
+demod:
+  type: fsk_gfsk
+  baud: 4800
+  fsk_deviation: 4800
+  afc: true
+
+decoders:
+  enabled: ["rs41"]
+
+uploader:
+  enabled: true
+  callsign: "VK5XXX"
+  endpoint: "https://api.v2.sondehub.org/sondes/telemetry"
+  upload_rate: 2.0
+
+webui:
+  enabled: true
+  bind_host: "127.0.0.1"
+  bind_port: 8080
+
+gain_profiles:
+  urban:   { gain: 32 }
+  rural:   { gain: 38 }
+  quiet:   { gain: 44 }

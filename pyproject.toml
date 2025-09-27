@@ -1,0 +1,37 @@
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gr-sonde-suite"
+version = "0.1.0"
+description = "GNU Radio-based modular radiosonde tracking suite (RS41, M10, DFMxx)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Madrock Advisory"}, {name="Derek Grocke"}]
+dependencies = [
+    "pyyaml>=6.0",
+    "structlog>=24.1.0",
+    "uvicorn>=0.30",
+    "fastapi>=0.112",
+    "pydantic>=2.8",
+    "pytest>=8.3",
+    "python-dateutil>=2.9"
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["gr_sonde*"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = "-q"
+testpaths = ["tests"]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3",
+  "ruff>=0.6.9"
+]

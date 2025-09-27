@@ -1,0 +1,34 @@
+
+# Profile: amateur (AREG Project Horus) with RTL-first and gain presets
+radio:
+  driver: osmosdr
+  device_args: "rtl=0,buflen=262144,agc=0"
+  sample_rate: 2400000
+
+scan:
+  enabled: true
+  channels:
+    - { freq: 434200000, label: "Horus_Primary" }
+    - { freq: 434210000, label: "Horus_Secondary" }
+
+horus:
+  base_udp_port: 7355
+
+uploader:
+  enabled: true
+  callsign: "VK5XXX"
+  endpoint: "https://api.v2.sondehub.org/amateur/telemetry"
+  upload_rate: 1.0
+
+webui:
+  enabled: true
+  bind_host: "127.0.0.1"
+  bind_port: 8080
+
+wenet:
+  images_dir: "wenet_images"
+
+gain_profiles:
+  urban:   { gain: 32 }
+  rural:   { gain: 38 }
+  quiet:   { gain: 44 }
